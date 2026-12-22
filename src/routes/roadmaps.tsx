@@ -1,0 +1,6 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { Route as RouteIcon, Check } from 'lucide-react';
+import { skills, meta } from '@/lib/skills';
+import { SkillCard } from '@/components/learning';
+export const Route=createFileRoute('/roadmaps')({head:()=>({meta:meta('Learning roadmaps','Step-by-step beginner, intermediate and advanced learning roadmaps for ten useful skills.')}),component:Roadmaps});
+function Roadmaps(){return <main className="page-container"><div className="page-intro"><span className="section-kicker"><RouteIcon size={16}/> A CLEAR PATH FORWARD</span><h1>From curious <span>to capable.</span></h1><p>No guesswork. Just achievable steps, at your own pace.</p></div><div className="level-overview">{['Beginner','Intermediate','Advanced'].map((level,i)=><div key={level}><span className="mini-icon"><Check size={18}/></span><h3>{level}</h3><p>{['Build your foundation with steps 1–2. No experience needed.','Put your knowledge into practice with steps 3–4.','Create, refine and share your work with steps 5–6.'][i]}</p></div>)}</div><div className="section-heading"><h2>Choose your learning path</h2><span className="muted">6 steps in every roadmap</span></div><div className="skill-grid">{skills.map(s=><SkillCard key={s.id} skill={s}/>)}</div></main>}

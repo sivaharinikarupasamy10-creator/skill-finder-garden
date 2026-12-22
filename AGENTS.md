@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the static skill catalog and deterministic recommendations in src/lib/skills.ts so discovery and roadmaps share one source.
+- Store learning progress in Lovable Cloud under the signed-in user's ID with owner-only RLS; browser storage is for the auth session only.
+- Use the shared LearningProvider for account and progress state, and shared shell in __root for all content routes.
